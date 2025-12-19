@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="240" viewBox="0 0 900 240">
+  <defs>
+    <linearGradient id="lineg" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#7aa2f7"/>
+      <stop offset="1" stop-color="#bb9af7"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- background -->
+  <rect x="0" y="0" width="900" height="240" rx="16" ry="16" fill="#1f2335" />
+
+  <!-- axes -->
+  <line x1="50" y1="200" x2="880" y2="200" stroke="#414868" stroke-width="1"/>
+  <line x1="50" y1="20" x2="50" y2="200" stroke="#414868" stroke-width="1"/>
+
+  <!-- min/max labels -->
+  <text x="50" y="228" font-family="JetBrains Mono, ui-monospace" font-size="12" fill="#a9b1d6">latest</text>
+  <text x="50" y="34" font-family="JetBrains Mono, ui-monospace" font-size="12" fill="#a9b1d6">2.075s</text>
+  <text x="50" y="216" font-family="JetBrains Mono, ui-monospace" font-size="12" fill="#a9b1d6">2.039s</text>
+
+  <!-- line path -->
+  <polyline id="latline" points="50.00,130.00 257.50,20.00 465.00,200.00 672.50,185.00 880.00,140.00" fill="none" stroke="url(#lineg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#softShadow)"
+    stroke-dasharray="2000" stroke-dashoffset="2000">
+    <animate attributeName="stroke-dashoffset" from="2000" to="0" dur="1.2s" fill="freeze" />
+  </polyline>
+
+  <!-- moving dot along the line (approx: animate x/y between last 2 points) -->
+  <circle r="5" fill="#c0caf5" opacity="0.95">
+    <animate attributeName="cx" dur="1.2s" fill="freeze" from="672.50" to="880.00" />
+    <animate attributeName="cy" dur="1.2s" fill="freeze" from="185.00" to="140.00" />
+  </circle>
+
+  <!-- last value label -->
+  <rect x="840.00" y="112.00" width="80" height="24" rx="8" ry="8" fill="#24283b" stroke="#414868"/>
+  <text x="880.00" y="129.00" text-anchor="middle"
+        font-family="JetBrains Mono, ui-monospace" font-size="12" fill="#c0caf5">2.051s</text>
+
+  <!-- title -->
+  <text x="24" y="32" font-family="JetBrains Mono, ui-monospace" font-size="16" fill="#c0caf5">Local LLM Latency (last 5 runs)</text>
+</svg>

@@ -1,0 +1,34 @@
+name: Update README Assets
+
+on:
+  push:
+    paths:
+      - "benchmarks/**"
+      - "assets/**"
+      - "README.md"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install deps
+        run: pip install pandas
+
+      - name: Generate SVG assets
+        run: python benchmarks/make_readme_assets.py
+
+      - name: Commit generated assets
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add assets/sys_badge.svg assets/latency.svg
+          git commit -m "chore: update SVG assets" || echo "No changes"
+          git push
