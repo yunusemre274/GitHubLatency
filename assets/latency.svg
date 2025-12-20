@@ -18,11 +18,11 @@
 
   <!-- min/max labels -->
   <text x="50" y="228" font-family="JetBrains Mono, ui-monospace" font-size="12" fill="#a9b1d6">latest</text>
-  <text x="50" y="34" font-family="JetBrains Mono, ui-monospace" font-size="12" fill="#a9b1d6">2.075s</text>
-  <text x="50" y="216" font-family="JetBrains Mono, ui-monospace" font-size="12" fill="#a9b1d6">2.039s</text>
+  <text x="50" y="34" font-family="JetBrains Mono, ui-monospace" font-size="12" fill="#a9b1d6">2.056s</text>
+  <text x="50" y="216" font-family="JetBrains Mono, ui-monospace" font-size="12" fill="#a9b1d6">2.035s</text>
 
   <!-- line path -->
-  <polyline id="latline" points="50.00,130.00 257.50,20.00 465.00,200.00 672.50,185.00 880.00,140.00" fill="none" stroke="url(#lineg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#softShadow)"
+  <polyline id="latline" points="50.00,28.57 257.50,200.00 465.00,114.29 672.50,105.71 880.00,20.00" fill="none" stroke="url(#lineg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#softShadow)"
     stroke-dasharray="2000" stroke-dashoffset="2000">
     <animate attributeName="stroke-dashoffset" from="2000" to="0" dur="1.2s" fill="freeze" />
   </polyline>
@@ -30,13 +30,13 @@
   <!-- moving dot along the line (approx: animate x/y between last 2 points) -->
   <circle r="5" fill="#c0caf5" opacity="0.95">
     <animate attributeName="cx" dur="1.2s" fill="freeze" from="672.50" to="880.00" />
-    <animate attributeName="cy" dur="1.2s" fill="freeze" from="185.00" to="140.00" />
+    <animate attributeName="cy" dur="1.2s" fill="freeze" from="105.71" to="20.00" />
   </circle>
 
   <!-- last value label -->
-  <rect x="840.00" y="112.00" width="80" height="24" rx="8" ry="8" fill="#24283b" stroke="#414868"/>
-  <text x="880.00" y="129.00" text-anchor="middle"
-        font-family="JetBrains Mono, ui-monospace" font-size="12" fill="#c0caf5">2.051s</text>
+  <rect x="840.00" y="-8.00" width="80" height="24" rx="8" ry="8" fill="#24283b" stroke="#414868"/>
+  <text x="880.00" y="9.00" text-anchor="middle"
+        font-family="JetBrains Mono, ui-monospace" font-size="12" fill="#c0caf5">2.056s</text>
 
   <!-- title -->
   <text x="24" y="32" font-family="JetBrains Mono, ui-monospace" font-size="16" fill="#c0caf5">Local LLM Latency (last 5 runs)</text>
